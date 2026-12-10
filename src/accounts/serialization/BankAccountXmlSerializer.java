@@ -1,12 +1,21 @@
 package accounts.serialization;
 
+import com.google.inject.Inject;
+import com.google.inject.Singleton;
+
 import accounts.BankAccount;
 
 import java.util.List;
 
+@Singleton
 public class BankAccountXmlSerializer implements BankAccountSerializer {
 
-    BankAccountSerializeFactory bankAccountSerializeFactory = new BankAccountSerializeFactory();
+    private final BankAccountSerializeFactory bankAccountSerializeFactory;
+
+    @Inject
+    public BankAccountXmlSerializer(BankAccountSerializeFactory bankAccountSerializeFactory) {
+        this.bankAccountSerializeFactory = bankAccountSerializeFactory;
+    }
 
     public String serializeAll(List<BankAccount> bankAccounts) {
         StringBuilder builder = new StringBuilder();
@@ -37,5 +46,4 @@ public class BankAccountXmlSerializer implements BankAccountSerializer {
 
         return builder.toString();
     }
-
 }

@@ -1,22 +1,29 @@
 package transfer;
 
+import com.google.inject.Inject;
+import com.google.inject.Singleton;
+
 import accounts.BankAccount;
 import accounts.StudentAccount;
 import history.TransactionFactory;
 import history.TransferLoggerService;
 
+@Singleton
 public class DepositTransferService {
 
     private static final double STUDENT_ACCOUNT_DEPOSIT_BONUS = 0.005;
 
     private final TransferLoggerService transferLoggerService;
-    private final TransactionFactory transactionFactory = new TransactionFactory();
+    private final TransactionFactory transactionFactory;
 
-    public DepositTransferService(TransferLoggerService transferLoggerService) {
+    @Inject
+    public DepositTransferService(TransferLoggerService transferLoggerService,
+                                  TransactionFactory transactionFactory) {
         this.transferLoggerService = transferLoggerService;
+        this.transactionFactory = transactionFactory;
     }
 
-    /** Částka je v měně účtu. */
+    
     public void deposit(BankAccount bankAccount, double amount) {
         double newBalance = bankAccount.getBalance() + amount;
         double depositBonus = 0;
@@ -34,5 +41,4 @@ public class DepositTransferService {
                         bankAccount.getAccountNumber(), bankAccount.getCurrency(), amount, depositBonus)
         );
     }
-
 }

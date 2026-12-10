@@ -1,17 +1,19 @@
 package currency;
 
+import com.google.inject.Inject;
+import com.google.inject.Singleton;
+import com.google.inject.name.Named;
+
 import java.util.Locale;
 
-/**
- * Formátuje částku pro výpis do console: "1000.00 CZK (≈ 41.15 EUR)".
- * Přepočet na druhou měnu (displayCurrency) se přidá, pokud se liší od měny částky.
- */
+@Singleton
 public class MoneyFormatter {
 
     private final CurrencyConverterService converter;
     private final Currency displayCurrency;
 
-    public MoneyFormatter(CurrencyConverterService converter, Currency displayCurrency) {
+    @Inject
+    public MoneyFormatter(CurrencyConverterService converter, @Named("displayCurrency") Currency displayCurrency) {
         this.converter = converter;
         this.displayCurrency = displayCurrency;
     }

@@ -1,10 +1,13 @@
 package history;
 
+import com.google.inject.Singleton;
+
 import currency.Currency;
 
 import java.time.LocalDateTime;
 import java.util.UUID;
 
+@Singleton
 public class TransactionFactory {
 
     public Transaction createDeposit(String targetAccountNumber, Currency currency, double amount, double bonus) {

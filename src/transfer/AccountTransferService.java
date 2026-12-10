@@ -1,5 +1,8 @@
 package transfer;
 
+import com.google.inject.Inject;
+import com.google.inject.Singleton;
+
 import accounts.BankAccount;
 import accounts.BusinessAccount;
 import accounts.StudentAccount;
@@ -7,6 +10,7 @@ import currency.CurrencyConverterService;
 import history.TransactionFactory;
 import history.TransferLoggerService;
 
+@Singleton
 public class AccountTransferService {
 
     private static final double BUSINESS_ACCOUNT_TRANSFER_FEE = 0.003;
@@ -14,18 +18,18 @@ public class AccountTransferService {
 
     private final TransferLoggerService transferLoggerService;
     private final CurrencyConverterService currencyConverterService;
-    private final TransactionFactory transactionFactory = new TransactionFactory();
+    private final TransactionFactory transactionFactory;
 
+    @Inject
     public AccountTransferService(TransferLoggerService transferLoggerService,
-                                  CurrencyConverterService currencyConverterService) {
+                                  CurrencyConverterService currencyConverterService,
+                                  TransactionFactory transactionFactory) {
         this.transferLoggerService = transferLoggerService;
         this.currencyConverterService = currencyConverterService;
+        this.transactionFactory = transactionFactory;
     }
 
-    /**
-     * Částka je v měně zdrojového účtu. Poplatek i bonus se počítají ve zdrojové měně,
-     * na cílový účet se výsledná částka přepočte na jeho měnu.
-     */
+    
     public void transfer(BankAccount from, BankAccount to, double amount) {
         if (from == null || to == null) {
             throw new IllegalArgumentException("Zdrojový i cílový účet musí být zadány.");

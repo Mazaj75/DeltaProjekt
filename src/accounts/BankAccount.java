@@ -1,7 +1,6 @@
 package accounts;
 
 import currency.Currency;
-import notifier.ConsoleNotifierService;
 import notifier.NotifierService;
 import person.AccountOwner;
 
@@ -17,7 +16,7 @@ public abstract class BankAccount {
 
     private final Currency currency;
 
-    private NotifierService notifierService = new ConsoleNotifierService();
+    private NotifierService notifierService;
 
     public BankAccount(AccountOwner accountOwner, Currency currency) {
         this.accountOwner = accountOwner;
@@ -45,6 +44,10 @@ public abstract class BankAccount {
 
     public String getAccountNumber() {
         return accountNumber;
+    }
+
+    public void setNotifierService(NotifierService notifierService) {
+        this.notifierService = notifierService;
     }
 
     public void setUuid(String uuid) {

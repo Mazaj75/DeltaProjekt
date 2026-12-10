@@ -16,10 +16,7 @@ public class Transaction {
     private final double fee;
     private final double bonus;
 
-    /**
-     * amount, fee a bonus jsou vždy v měně "currency"
-     * (u převodu v měně zdrojového účtu).
-     */
+    
     public Transaction(String id,
                        TransactionType type,
                        LocalDateTime timestamp,

@@ -1,12 +1,11 @@
 package currency;
 
+import com.google.inject.Singleton;
+
 import java.util.EnumMap;
 import java.util.Map;
 
-/**
- * Převádí částky mezi měnami. Kurzy jsou pevně dané (ilustrační),
- * všechny jsou vyjádřené vůči CZK.
- */
+@Singleton
 public class CurrencyConverterService {
 
     private final Map<Currency, Double> rateToCzk = new EnumMap<>(Currency.class);

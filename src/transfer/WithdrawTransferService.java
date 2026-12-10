@@ -1,23 +1,30 @@
 package transfer;
 
+import com.google.inject.Inject;
+import com.google.inject.Singleton;
+
 import accounts.BankAccount;
 import accounts.BusinessAccount;
 import accounts.StudentAccount;
 import history.TransactionFactory;
 import history.TransferLoggerService;
 
+@Singleton
 public class WithdrawTransferService {
 
     private static final double BUSINESS_ACCOUNT_SERVICE_FEE = 0.01;
 
     private final TransferLoggerService transferLoggerService;
-    private final TransactionFactory transactionFactory = new TransactionFactory();
+    private final TransactionFactory transactionFactory;
 
-    public WithdrawTransferService(TransferLoggerService transferLoggerService) {
+    @Inject
+    public WithdrawTransferService(TransferLoggerService transferLoggerService,
+                                   TransactionFactory transactionFactory) {
         this.transferLoggerService = transferLoggerService;
+        this.transactionFactory = transactionFactory;
     }
 
-    /** Částka je v měně účtu. */
+    
     public void withdraw(BankAccount account, double amount) {
         double newBalance = account.getBalance() - amount;
         double serviceFee = 0;
@@ -47,5 +54,4 @@ public class WithdrawTransferService {
 
         return 0;
     }
-
 }

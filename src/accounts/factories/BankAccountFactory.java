@@ -1,18 +1,27 @@
 package accounts.factories;
 
+import com.google.inject.Inject;
+import com.google.inject.Singleton;
+
 import accounts.*;
 import accounts.services.AccountNumberGenerator;
 import currency.Currency;
+import notifier.NotifierService;
 import person.AccountOwner;
 
 import java.util.UUID;
 
+@Singleton
 public class BankAccountFactory {
 
     private final AccountNumberGenerator accountNumberGenerator;
+    private final NotifierService notifierService;
 
-    public BankAccountFactory(AccountNumberGenerator accountNumberGenerator) {
+    @Inject
+    public BankAccountFactory(AccountNumberGenerator accountNumberGenerator,
+                              NotifierService notifierService) {
         this.accountNumberGenerator = accountNumberGenerator;
+        this.notifierService = notifierService;
     }
 
     public BankAccount createCurrentBankAccount(AccountOwner accountOwner, double balance, Currency currency) {
@@ -46,6 +55,6 @@ public class BankAccountFactory {
     private void initBankAccount(BankAccount bankAccount) {
         bankAccount.setUuid(UUID.randomUUID().toString());
         bankAccount.setAccountNumber(accountNumberGenerator.generate());
+        bankAccount.setNotifierService(notifierService);
     }
-
 }

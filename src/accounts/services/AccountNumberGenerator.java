@@ -1,9 +1,14 @@
 package accounts.services;
 
+import com.google.inject.Inject;
+import com.google.inject.Singleton;
+import com.google.inject.name.Named;
+
 import java.util.HashSet;
 import java.util.Random;
 import java.util.Set;
 
+@Singleton
 public class AccountNumberGenerator {
 
     private static final int[] WEIGHTS = {6, 3, 7, 9, 10, 5, 8, 4, 2, 1};
@@ -12,7 +17,8 @@ public class AccountNumberGenerator {
     private final Random random = new Random();
     private final Set<String> issuedNumbers = new HashSet<>();
 
-    public AccountNumberGenerator(String bankCode) {
+    @Inject
+    public AccountNumberGenerator(@Named("bankCode") String bankCode) {
         this.bankCode = bankCode;
     }
 
